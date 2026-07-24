@@ -354,6 +354,12 @@ The repository currently contains placeholder test scripts (`"test": "echo \"Err
 
 ---
 
+## 🚀 Production Deployment
+
+For complete, beginner-friendly, step-by-step production deployment documentation (deploying the React 19 Frontend to **Vercel** and Node.js / LangGraph Backend to **Render**), refer to the comprehensive [**Deployment Guide (DEPLOYMENT.md)**](DEPLOYMENT.md).
+
+---
+
 ## 📈 Future Improvements
 
 ### Planned
