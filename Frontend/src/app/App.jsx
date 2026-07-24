@@ -5,6 +5,7 @@ import ChatInput from '../components/ChatInput';
 import LoadingState from '../components/LoadingState';
 import ResultsSection from '../components/ResultsSection';
 import styles from './App.module.css';
+import config from '../config/config';
 
 // Application states
 const VIEW = {
@@ -28,7 +29,8 @@ export default function App() {
     setErrorMsg('');
 
     try {
-      const res = await fetch('/api/arena', {
+      const endpoint = config.apiUrl ? `${config.apiUrl}/api/arena` : '/api/arena';
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: prompt }),

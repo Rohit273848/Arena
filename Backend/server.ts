@@ -1,6 +1,6 @@
-
 import app from "./src/app.js";
+import config from "./src/config/config.js";
 
-app.listen(3000,()=>{
-    console.log("Server run on port 3000");
-})
+app.listen(config.PORT, () => {
+  console.log(`Server running on port ${config.PORT}`);
+});

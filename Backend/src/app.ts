@@ -1,15 +1,26 @@
 import express from "express";
 import cors from "cors";
+import config from "./config/config.js";
 import runGraph from "./ai/graph.ai.js";
 
 const app = express();
 
-// Middleware
-app.use(cors({
-  origin: ["http://localhost:5173", "http://localhost:5174", "http://localhost:5175"],
-  methods: ["GET", "POST"],
-  credentials: true,
-}));
+// Refactored CORS configuration supporting dynamic allowed origins and missing origin headers
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow requests with no origin (e.g. mobile apps, curl, Postman, server-to-server)
+      if (!origin || config.CLIENT_URLS.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error(`Origin '${origin}' not allowed by CORS`));
+      }
+    },
+    methods: ["GET", "POST", "OPTIONS"],
+    credentials: true,
+  })
+);
+
 app.use(express.json());
 
 // Health check
