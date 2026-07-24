@@ -25,13 +25,13 @@ When a user submits a technical or programming prompt:
 
 ## 🖼️ Screenshots
 
-![Landing View](docs/home.png)
+![Landing View](Home.png)
 *Figure 1: Idle Landing View with Curated Prompt Chips.*
 
-![Battle Loading State](docs/loading.png)
+![Battle Loading State](loading.png)
 *Figure 2: Loading State with Skeleton Shimmer and Battle Animation.*
 
-![Side-by-Side Comparison & Verdict](docs/results.png)
+![Side-by-Side Comparison & Verdict](result.png)
 *Figure 3: Arena Comparison View with AI Judge Scorecards and Syntax Highlighting.*
 
 ---
