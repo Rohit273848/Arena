@@ -20,6 +20,11 @@ function ScoreBar({ label, score, color, isWinner }) {
   );
 }
 
+const MODEL_NAMES = {
+  1: 'Mistral AI',
+  2: 'Cohere',
+};
+
 export default function JudgeSection({ judge }) {
   const { solution_1_score, solution_2_score, solution_1_reasoning, solution_2_reasoning } = judge;
   const winner = solution_1_score >= solution_2_score ? 1 : 2;
@@ -37,7 +42,7 @@ export default function JudgeSection({ judge }) {
           <div className={styles.trophyIcon}>🏆</div>
           <div className={styles.winnerInfo}>
             <div className={styles.winnerTitle}>Winner</div>
-            <div className={styles.winnerName}>Solution {winner}</div>
+            <div className={styles.winnerName}>{MODEL_NAMES[winner]}</div>
           </div>
           <div className={styles.scoreDiff}>
             +{Math.abs(solution_1_score - solution_2_score).toFixed(1)} pts advantage
@@ -47,12 +52,12 @@ export default function JudgeSection({ judge }) {
         {/* Scores */}
         <div className={styles.scores}>
           <ScoreBar
-            label="Solution 1"
+            label={MODEL_NAMES[1]}
             score={solution_1_score}
             isWinner={winner === 1}
           />
           <ScoreBar
-            label="Solution 2"
+            label={MODEL_NAMES[2]}
             score={solution_2_score}
             isWinner={winner === 2}
           />
@@ -63,7 +68,7 @@ export default function JudgeSection({ judge }) {
           <div className={`${styles.reasoningCard} ${winner === 1 ? styles.reasoningWinner : ''}`}>
             <div className={styles.reasoningHeader}>
               {winner === 1 && <span className={styles.reasoningCrown}>👑</span>}
-              <h4 className={styles.reasoningTitle}>Solution 1 Reasoning</h4>
+              <h4 className={styles.reasoningTitle}>{MODEL_NAMES[1]} Reasoning</h4>
               <span className={styles.reasoningScore}>{solution_1_score.toFixed(1)}/10</span>
             </div>
             <p className={styles.reasoningText}>{solution_1_reasoning}</p>
@@ -72,7 +77,7 @@ export default function JudgeSection({ judge }) {
           <div className={`${styles.reasoningCard} ${winner === 2 ? styles.reasoningWinner : ''}`}>
             <div className={styles.reasoningHeader}>
               {winner === 2 && <span className={styles.reasoningCrown}>👑</span>}
-              <h4 className={styles.reasoningTitle}>Solution 2 Reasoning</h4>
+              <h4 className={styles.reasoningTitle}>{MODEL_NAMES[2]} Reasoning</h4>
               <span className={styles.reasoningScore}>{solution_2_score.toFixed(1)}/10</span>
             </div>
             <p className={styles.reasoningText}>{solution_2_reasoning}</p>

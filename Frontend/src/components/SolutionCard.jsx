@@ -2,7 +2,13 @@ import { useState } from 'react';
 import MarkdownRenderer from './MarkdownRenderer';
 import styles from './SolutionCard.module.css';
 
+const MODEL_LABELS = {
+  1: 'Mistral AI',
+  2: 'Cohere Command A',
+};
+
 export default function SolutionCard({ number, content, isWinner, label = '' }) {
+  const modelLabel = label || MODEL_LABELS[number] || `Model ${number}`;
   const [copied, setCopied] = useState(false);
   const [expanded, setExpanded] = useState(false);
 
@@ -26,7 +32,7 @@ export default function SolutionCard({ number, content, isWinner, label = '' }) 
           </div>
           <div className={styles.titleBlock}>
             <h3 className={styles.title}>Solution {number}</h3>
-            {label && <span className={styles.modelLabel}>{label}</span>}
+            {modelLabel && <span className={styles.modelLabel}>{modelLabel}</span>}
           </div>
           {isWinner && (
             <div className={styles.winnerBadge}>

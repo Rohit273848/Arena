@@ -31,8 +31,8 @@ export default function HeroSection() {
                 <path d="M8 24c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="#6366F1" strokeWidth="2" strokeLinecap="round"/>
               </svg>
             </div>
-            <span className={styles.modelName}>Model A</span>
-            <span className={styles.modelLabel}>AI Challenger 1</span>
+            <span className={styles.modelName}>Mistral AI</span>
+            <span className={styles.modelLabel}>mistral-medium-latest</span>
             <div className={styles.modelStats}>
               <span className={styles.statBadge}>Precision</span>
               <span className={styles.statBadge}>Speed</span>
@@ -52,8 +52,8 @@ export default function HeroSection() {
                 <rect x="6" y="6" width="20" height="20" rx="4" stroke="#8B5CF6" strokeWidth="1.5"/>
               </svg>
             </div>
-            <span className={styles.modelName}>Model B</span>
-            <span className={styles.modelLabel}>AI Challenger 2</span>
+            <span className={styles.modelName}>Cohere</span>
+            <span className={styles.modelLabel}>command-a-03-2025</span>
             <div className={styles.modelStats}>
               <span className={`${styles.statBadge} ${styles.statBadge2}`}>Depth</span>
               <span className={`${styles.statBadge} ${styles.statBadge2}`}>Context</span>
